@@ -1,0 +1,1 @@
+const txt = "Hello from Git Wizard"
