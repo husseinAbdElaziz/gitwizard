@@ -1,0 +1,46 @@
+<idea-plugin>
+    <!-- Never change this id. The IDE will think it is a new plugin. -->
+    <id>com.gitwizard.git-wizard</id>
+
+    <name>Git Wizard</name>
+
+    <vendor>Hussein AbdElaziz</vendor>
+
+    <description><![CDATA[
+        Free, fast git helpers for WebStorm and IntelliJ IDEA.<br>
+        <ul>
+          <li>Inline blame next to the caret</li>
+          <li>Hover the blame text: author, date, summary, commit link, PR link</li>
+          <li>Branch status (ahead/behind) in the status bar</li>
+          <li>Outdated branches tool window</li>
+          <li>Branch name completion in the commit box</li>
+          <li>Uncommitted author line markers</li>
+        </ul>
+        ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+    <dependencies>
+        <!-- Needed from IDE version 2026.3. -->
+        <module name="intellij.platform.vcs.impl"/>
+        <module name="intellij.platform.vcs.dvcs.impl"/>
+        <module name="intellij.platform.vcs.log.impl"/>
+    </dependencies>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
+
+        <applicationConfigurable parentId="tools" id="com.gitwizard.settings" displayName="Git Wizard"
+                                 instance="com.gitwizard.config.GitWizardConfigurable"/>
+
+        <postStartupActivity implementation="com.gitwizard.GitWizardStartup"/>
+
+        <statusBarWidgetFactory id="GitWizard.BranchStatus" implementation="com.gitwizard.branches.BranchStatusBarWidgetFactory"/>
+
+        <toolWindow id="Git Wizard" anchor="bottom" factoryClass="com.gitwizard.branches.OutdatedBranchesToolWindow"/>
+
+        <!-- "any" = all languages. The code checks for the commit box. -->
+        <completion.contributor language="any" implementationClass="com.gitwizard.branches.BranchNameCompletionContributor"/>
+    </extensions>
+
+</idea-plugin>
